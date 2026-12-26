@@ -38,6 +38,7 @@ input,select,textarea{font:inherit;color:inherit}
     linear-gradient(rgba(250,246,239,.86),rgba(250,246,239,.96)),
     repeating-linear-gradient(45deg,#efe2cc 0 2px,transparent 2px 14px);
 }
+.cover-photo{width:min(320px,80vw);aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:22px;border:6px solid var(--card);box-shadow:var(--shadow);margin:0 auto 22px;display:block}
 .cover-kicker{
   letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;
   color:var(--gold);font-weight:600;margin:0 0 10px;

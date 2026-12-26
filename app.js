@@ -171,6 +171,12 @@ async function loadAlbum() {
       const urlByPath = new Map((signed || []).map((s) => [s.path, s.signedUrl]));
       for (const m of moments) for (const p of m.photos) p.url = urlByPath.get(p.storage_path) || "";
     }
+    // Foto da tela principal: a segunda foto do dia do casamento
+    // (os dois sorrindo, ela sentada segurando o buquê).
+    const wedding = moments.find((m) => m.title === "O dia do nosso casamento");
+    const cover = wedding?.photos?.[1] || wedding?.photos?.[0];
+    const coverImg = $("coverPhoto");
+    if (coverImg && cover?.url) { coverImg.src = cover.url; coverImg.hidden = false; }
     render();
   } catch (err) {
     moments = [];
