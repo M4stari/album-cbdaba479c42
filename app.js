@@ -278,7 +278,7 @@ async function toggleFavorite(id) {
 
 /* ---------------- compressão + upload ---------------- */
 async function compressImage(file) {
-  const MAX = 1600;
+  const MAX = 1280;
   let bitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -302,7 +302,7 @@ async function compressImage(file) {
   if (bitmap.close) bitmap.close();
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Não consegui preparar a foto."))),
-      "image/jpeg", 0.82));
+      "image/jpeg", 0.8));
 }
 
 async function uploadPhotos(momentId, files, startOrder) {
