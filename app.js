@@ -69,12 +69,47 @@ function configReady() {
     !CFG.SUPABASE_URL.includes("SEU-PROJETO") &&
     !CFG.SUPABASE_ANON_KEY.includes("SUA_ANON_KEY");
 }
+function albumKey() {
+  try { return localStorage.getItem("album-key") || ""; } catch { return ""; }
+}
 function client() {
   if (!configReady()) return null;
   if (!supabaseClient) {
-    supabaseClient = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    supabaseClient = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+      global: { headers: { "x-album-key": albumKey() } }
+    });
   }
   return supabaseClient;
+}
+async function tryEnter(pass) {
+  const test = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+    global: { headers: { "x-album-key": pass } }
+  });
+  const { data, error } = await test.from("album_moments").select("id").limit(1);
+  if (error || !data || !data.length) return false;
+  try { localStorage.setItem("album-key", pass); } catch {}
+  supabaseClient = null;
+  return true;
+}
+async function gate() {
+  const saved = albumKey();
+  if (saved && await tryEnter(saved)) {
+    $("gate").hidden = true;
+    loadAlbum();
+    return;
+  }
+  const submit = async () => {
+    const pass = $("gatePass").value.trim();
+    if (!pass) return;
+    $("gateBtn").disabled = true;
+    $("gateErro").textContent = "";
+    const ok = await tryEnter(pass).catch(() => false);
+    $("gateBtn").disabled = false;
+    if (ok) { $("gate").hidden = true; loadAlbum(); }
+    else $("gateErro").textContent = "Senha errada. Tenta de novo.";
+  };
+  $("gateBtn").addEventListener("click", submit);
+  $("gatePass").addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
 }
 function friendlyError(err) {
   const m = String(err?.message || err || "");
@@ -554,4 +589,4 @@ els.favToggle.addEventListener("click", () => {
 
 renderCover();
 renderMilestones();
-loadAlbum();
+gate();

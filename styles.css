@@ -198,3 +198,10 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--gold);
   z-index:60;background:var(--ink);color:var(--paper);border-radius:999px;
   padding:11px 22px;font-size:.92rem;box-shadow:var(--shadow);max-width:92vw;text-align:center;
 }
+.gate{position:fixed;inset:0;background:var(--paper);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px 28px;max-width:360px;width:100%;text-align:center}
+.gate-card h2{font-family:"Fraunces",Georgia,serif;color:var(--wine);margin:0 0 8px}
+.gate-card p{color:var(--ink-soft);margin:0 0 18px}
+.gate-card input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font-size:1rem;text-align:center;margin-bottom:12px;background:var(--paper);color:var(--ink)}
+.gate-card button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--wine);color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+.gate-erro{color:#b3261e;min-height:1.2em;margin-top:10px!important}
